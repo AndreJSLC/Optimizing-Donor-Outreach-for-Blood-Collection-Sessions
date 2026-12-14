@@ -5,12 +5,22 @@ Companion code and supplementary benchmark metadata for the paper:
 **Optimizing Donor Outreach for Blood Collection Sessions: A Scalable Decision Support Framework**
 ([arXiv:2603.29643](https://arxiv.org/abs/2603.29643))
 
-> **Note:** This repository is aligned with **v2 of the paper** (revised journal version), including the maximal-clique interval encoding, dominated annual-limit pruning, tightened burden constraints, capped adverse-reaction penalties, and supplementary demand-forecasting benchmark metadata.
+<p align="center">
+  <img src="images/intro.png" alt="Strategic donor outreach framework enabled by mixed-integer linear programming" width="95%">
+</p>
+
+> [!NOTE]
+> This repository is aligned with **v2 of the paper** (revised journal version), including the maximal-clique interval encoding, dominated annual-limit pruning, tightened burden constraints, capped adverse-reaction penalties, and supplementary demand-forecasting benchmark metadata.
+
+> [!TIP]
+> **Trading optimality for speed and lower memory (`mip_gap`):** The default `mip_gap=0.001` (0.1%) reproduces the paper's benchmark runs (8 min to 1.8 h and up to 42 GB RAM on full-scale Lisbon instances with 3.6–9.3M donor-session pairs). **Increasing `mip_gap`** (for example, to `0.01` [1%] or `0.02` [2%]), or setting a `time_limit` / `warm_start=True`, yields a slightly less optimal solution while **substantially reducing solve time and helping keep peak RAM lower** by stopping before deep branch-and-bound trees grow (lowering `threads` also reduces memory overhead). On resource-constrained machines or without a Gurobi license, `Optimization/Greedy.py` runs in ~1.5 min and ~5 GB RAM per window with comparable closed-loop demand fulfillment.
 
 ## Repository Structure
 
 ```
 .
+├── images/
+│   └── intro.png                     # Framework overview figure (Figure 1 in the paper)
 ├── Objects/
 │   ├── Donor.py                      # Donor data model and validated DataFrame loader
 │   └── Sessions.py                   # Collection session-window data model and loader
